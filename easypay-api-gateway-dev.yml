@@ -81,7 +81,14 @@ spring:
             - Path=/api/customers/**,/api/kyc/**
           filters:
             - StripPrefix=1
-
+# Resilience4j TimeLimiter Setup
+# Debugging mein breakpoint par rukne par turant fallback aane se bachane ke liye
+# local/dev mein timeout badha sakte hain (prod mein chhota rakhein).
+resilience4j:
+  timelimiter:
+    instances:
+      transactionCB:
+        timeout-duration: 6000s
 # Service Discovery Setup (Eureka Client)
 # API Gateway apne aap ko Eureka Server ke saath register karega.
 eureka:
